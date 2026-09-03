@@ -22,6 +22,7 @@
 #dokuwiki__header h1 {
     margin-bottom: 0;
     font-size: 1.5em;
+    margin:0;
 }
 
 #dokuwiki__header h1 a {
@@ -142,7 +143,7 @@
     top: 0;
     right: 0;
     /* border-bottom: 1px solid __border__; */
-    background-color: __background_alt__;
+    background-color: var(--card-bg);
     /* width: 100%; */
 }
 

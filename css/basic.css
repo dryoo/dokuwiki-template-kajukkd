@@ -1,5 +1,3 @@
-
-
 /**
  * This file provides the most basic styles.
  *
@@ -18,19 +16,24 @@ html {
 }
 
 html,
-body {
-    /* background-color: __background__; */
-    color: __text__;
+body { 
+    color: var(--text-color);
     margin: 0;
     padding: 0;
 }
 
 body {
-    font: normal 100%/1.6 'NanumSquareRound', 'Noto Sans KR', 'Nanum Gothic', 'Noto Sans',   Roboto, Arial, sans-serif;
+    font: normal 100%/1.6  "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+
     /* default font size: 100% => 16px; 93.75% => 15px; 87.5% => 14px; 81.25% => 13px; 75% => 12px */
     -webkit-text-size-adjust: 100%;
-}
+ 
+ }
 
+/* 2. 코드 블록, 입력창 등 고정폭이 필요한 곳에 적용 */
+code, kbd, pre, samp, textarea.monospace {
+    font-family: "D2Coding", "D2 coding", "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
 
 /*____________ headers ____________*/
 
@@ -40,9 +43,7 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: 'NanumSquare','Noto Sans KR','돋움',  Constantia, Utopia, Lucidabright, Lucida, Georgia, "Nimbus Roman No9 L", serif;
     font-weight: bold;
-    color: __text_neu__;
     background-color: inherit;
     padding: 0;
     line-height: 1.5;
@@ -61,32 +62,29 @@ h6 {
 
 h1 {
     font-size: 2.25em;
-    margin: 0 0 0.444em;
+    margin:  1rem 0 0.444em;
 }
 
 h2 {
     font-size: 1.5em;
-    margin: 0 0 0.666em;
+    margin:  1rem 0 0.666em;
 }
 
 h3 {
     font-size: 1.125em;
-    margin: 0 0 0.888em;
+    margin:  1rem 0 0.888em;
 }
 
 h4 {
-    font-size: 1em;
-    margin: 0 0 1.0em;
+    margin: 1rem 0 1.0em;
 }
 
 h5 {
-    font-size: .875em;
-    margin: 0 0 1.1428em;
+    margin: 1rem 0 1.1428em;
 }
 
 h6 {
-    font-size: .75em;
-    margin: 0 0 1.333em;
+    margin:  1rem 0 1.333em;
 }
 
 
@@ -118,7 +116,7 @@ figure,
 details,
 fieldset,
 address {
-    margin: 0 0 1.4em 0;
+    margin: 0 0 1.6em 0;
     /* bottom margin = line-height */
     padding: 0;
 }
@@ -206,6 +204,18 @@ table {
     /* border: 1px solid __border__; */
 }
 
+.dokuwiki table th {
+    padding: .75rem;
+    /* border-bottom: 2px solid __border__; */
+    /* #9e9e9e; */
+    /* color: #757575; */
+}
+
+.dokuwiki table.inline {
+	background-color: var(--card-bg);
+	border-radius:1rem;
+}
+
 caption {
     caption-side: top;
     text-align: left;
@@ -218,9 +228,7 @@ caption {
 th,
 td {
     padding: 0.75rem;
-    margin: 0;
-    /* vertical-align: top; */
-    border-bottom: 1px solid __border__;
+    margin: 0; 
 }
 
 th {
@@ -230,18 +238,22 @@ th {
     text-align: left;
 }
 
+
+.dokuwiki table tr,
+.dokuwiki table tr:first-child th {
+    border-bottom: 1px solid var(--border-color); 
+}
+
+.dokuwiki table tr:last-child  {
+    border-bottom: none;
+}
+
 [dir=rtl] th {
     text-align: right;
 }
 
-.dokuwiki table th {
-    padding: .75rem;
-    /* border-bottom: 2px solid __border__; */
-    /* #9e9e9e; */
-    /* color: #757575; */
-}
 
-
+	
 /*____________ links ____________*/
 
 a {}
@@ -249,7 +261,7 @@ a {}
 a:link,
 a:visited {
     text-decoration: none;
-    color: __link__;
+    color: var(--primary-color);
 }
 
 a:link:hover,
@@ -312,7 +324,7 @@ hr {
     height: 0;
     width: 100%;
     clear: both;
-    border-color: __background_alt__;
+    border-color: var(--border-color);
 }
 
 acronym,
@@ -344,15 +356,15 @@ kbd {
     font-family: 'D2Coding', 'D2 Coding', 'Nanum Gothic Coding', Consolas, "Andale Mono WT", "Andale Mono", "Bitstream Vera Sans Mono", "Nimbus Mono L", Monaco, "Courier New", monospace;
     /* same font stack should be used for ".dokuwiki table.diff td" in _diff.css */
     font-size: 1em;
-    background-color: __background_alt__;
-    color: __text__;
+    background-color: var(--card-bg);
+    color: var(--text-color);
     direction: ltr;
     text-align: left;
 }
 
 pre {
     border-left: .5rem solid __border__;
-    padding: 0 .5rem;
+    padding: .5rem;
     overflow: auto;
     word-wrap: normal;
 
@@ -361,7 +373,7 @@ pre {
 }
 
 blockquote {
-    padding: 0 .5em;
+    padding: .5em;
     border: solid rgb(69,255,153);
     border-width: 0 0 0 .5rem;
     border-radius:__border_radius__ ;
@@ -458,9 +470,9 @@ textarea {
 }
 .dokuwiki textarea,
 .dokuwiki input {
-    background-color: __background__;
     border: 1px solid __border__;
     border-radius: 0.25rem;
+    background-color: var( --card-bg);
 }
 input[type=radio],
 input[type=checkbox],

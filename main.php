@@ -29,8 +29,13 @@
 
 if (!defined('DOKU_INC')) die(); /* must be run from within DokuWiki */
 @require_once(dirname(__FILE__) . '/tpl_functions.php'); /* include hook for template functions */
-$showTools = true;
-// $showTools = !tpl_getConf('hideTools') || (tpl_getConf('hideTools') && !empty($_SERVER['REMOTE_USER']));
+
+
+/* 문제점: 도쿠위키 관리자 설정에서 '도구 상자 숨기기' 옵션을 켜더라도, 이 코드(true 강제 할당) 때문에 무조건 도구 상자가 표시됩니다.
+해결책: 나중에 설정 페이지에서 "왜 안 숨겨지지?" 하고 당황할 수 있으므로, 아래 주석 처리된 로직을 살리는 것이 좋습니다.
+ */
+//$showTools = true;
+$showTools = !tpl_getConf('hideTools') || (tpl_getConf('hideTools') && !empty($_SERVER['REMOTE_USER']));
 $showSidebar = page_findnearest($conf['sidebar']) && ($ACT == 'show');
 //$sidebarElement = tpl_getConf('sidebarIsNav') ? 'nav' : 'aside';
 ?>
@@ -54,6 +59,9 @@ $showSidebar = page_findnearest($conf['sidebar']) && ($ACT == 'show');
         })(document.documentElement)
     </script>
     <?php tpl_metaheaders() ?>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.7.0/build/styles/default.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wan2land/d2coding/d2coding-full.css" />
     <?php
     /* 
      * support for https://www.dokuwiki.org/plugin:adultcontent
@@ -67,6 +75,7 @@ $showSidebar = page_findnearest($conf['sidebar']) && ($ACT == 'show');
     if (($ACT != "edit") && (!$noadsense)) :
         if (file_exists(DOKU_PLUGIN . 'googleads/code.php')) include_once(DOKU_PLUGIN . 'googleads/code.php');
         if (function_exists('gads_code')) gads_code();
+    // echo '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2592234474265189"      crossorigin="anonymous"></script>';
     endif;
     ?>
     <!-- <link rel="preload" as="font" crossorigin="crossorigin" type="font/woff2" href="myfont.woff2"> -->
@@ -74,7 +83,6 @@ $showSidebar = page_findnearest($conf['sidebar']) && ($ACT == 'show');
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <?php echo tpl_favicon(array('favicon', 'mobile')) ?>
     <?php tpl_includeFile('meta.html') ?>
-
 </head>
 
 <body>
@@ -189,7 +197,7 @@ $showSidebar = page_findnearest($conf['sidebar']) && ($ACT == 'show');
                     <!---------https://www.cssscript.com/hamburger-overlay-navigation-drawer/ ------------>
                     <nav id="dokuwiki__pagetools" class="mh-menu-wrap " aria-labelledby="dokuwiki__pagetools_heading">
 
-                        <input type="checkbox" class="toggler " />
+                        <input name="chktgl" type="checkbox" class="toggler " />
                         <div class="hamburger">
                             <div></div>
                         </div>
@@ -203,6 +211,12 @@ $showSidebar = page_findnearest($conf['sidebar']) && ($ACT == 'show');
                                     } else {
                                         _tpl_pagetools();
                                     } ?>
+                                    <li class="action">
+                                        <a id="theme-toggle" href="#" aria-label="테마 전환">
+                                            <span id="theme-text">다크 모드로 보기</span>
+                                            <span class="icon" id="theme-icon">☀️</span>
+                                        </a>
+                                    </li>
                                 </ul>
 
                             </div>
@@ -215,9 +229,8 @@ $showSidebar = page_findnearest($conf['sidebar']) && ($ACT == 'show');
             <!-- ********** FOOTER ********** -->
             <footer id="dokuwiki__footer">
                 <div class="pad">
-                    <div class="doc"><?php tpl_pageinfo() /* 'Last modified' etc */ ?></div>
                     <?php tpl_license('button') /* content license, parameters: img=*badge|button|0, imgonly=*0|1, return=*0|1 */ ?>
-
+                    <div class="doc"><?php tpl_pageinfo() /* 'Last modified' etc */ ?></div>
                     <?php tpl_includeFile('footer.html') ?>
                 </div>
             </footer><!-- /footer -->
@@ -292,34 +305,7 @@ $showSidebar = page_findnearest($conf['sidebar']) && ($ACT == 'show');
         </nav><!-- /aside -->
         <?php // endif; 
         ?>
-        <!---- mm-menu
-        <ul class="mm-menu__items">
-            <li class="mm-menu__item">
-                <a class="mm-menu__link" href="./?=main">
-                    <span class="mm-menu__link-text"><i class="fas fa-clinic-medical"></i> 병원소개</span>
-                </a>
-            </li>
-            <li class="mm-menu__item">
-                <a class="mm-menu__link" href="./?p=staffs">
-                    <span class="mm-menu__link-text"><i class="fas fa-hospital"></i> 의료진</span>
-                </a>
-            </li>
-            <li class="mm-menu__item">
-                <a class="mm-menu__link" href="./?p=info">
-                    <span class="mm-menu__link-text"><i class="fas fa-clock"></i> 진료안내</span>
-                </a>
-            </li>
-            <li class="mm-menu__item">
-                <a class="mm-menu__link" href="./?p=duty">
-                    <span class="mm-menu__link-text"><i class="fas fa-calendar-alt"></i> 당직표</span>
-                </a>
-            </li>
-            <li class="mm-menu__item">
-                <a class="mm-menu__link" href="./?p=loc">
-                    <span class="mm-menu__link-text"><i class="fas fa-map-marker"></i> 오시는 길</span>
-                </a>
-            </li>
-        </ul> -->
+
     </nav><!-- /nav -->
     <div class="no"><?php tpl_indexerWebBug() /* provide DokuWiki housekeeping, required in all templates */ ?></div>
     <div id="screen__mode" class="no"></div><?php /* helper to detect CSS media query in script.js */ ?>

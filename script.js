@@ -1,4 +1,75 @@
-! function(a) {
+const themeToggleButton = document.getElementById('theme-toggle');
+const themeIcon = document.getElementById('theme-icon');
+const themeText = document.getElementById('theme-text');
+const bodyElement = document.body;
+
+
+// 로딩 시 깜빡임 방지를 위해 초기에 no-transition 클래스 추가
+bodyElement.classList.add('no-transition');
+
+// 현재 테마를 적용하고 UI를 업데이트하는 함수
+function applyTheme(theme) {
+    bodyElement.classList.remove('light-theme', 'dark-theme'); // 기존 테마 클래스 제거
+
+    if (theme === 'dark') {
+        bodyElement.classList.add('dark-theme');
+        themeIcon.textContent = '💡'; // 라이트 모드 아이콘 (예시)
+        themeText.textContent = '라이트 ';
+    } else {
+        bodyElement.classList.add('light-theme');
+        themeIcon.textContent = '🌙'; // 다크 모드 아이콘 (예시)
+        themeText.textContent = '다크';
+    }
+    // 실제 아이콘을 사용한다면 src나 클래스를 변경
+}
+
+// 저장된 테마 또는 시스템 설정을 기반으로 초기 테마를 로드하는 함수
+function loadInitialTheme() {
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    if (savedTheme) {
+        applyTheme(savedTheme);
+    } else {
+        applyTheme(prefersDark ? 'dark' : 'light');
+    }
+
+    // 초기 테마 적용 후에는 트랜지션 활성화
+    // 약간의 딜레이를 주어 초기 렌더링과 트랜지션 분리
+    requestAnimationFrame(() => {
+        bodyElement.classList.remove('no-transition');
+    });
+}
+
+// 테마 토글 버튼 클릭 이벤트 리스너
+themeToggleButton.addEventListener('click', (event) => {
+    event.preventDefault();
+
+    let currentThemeIsDark = bodyElement.classList.contains('dark-theme');
+
+    // 만약 클래스가 없고 시스템이 다크모드면, 현재를 다크로 간주
+    if (!bodyElement.classList.contains('light-theme') && !bodyElement.classList.contains('dark-theme')) {
+        currentThemeIsDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+
+    const newTheme = currentThemeIsDark ? 'light' : 'dark';
+    applyTheme(newTheme);
+    localStorage.setItem('theme', newTheme); // 선택한 테마를 localStorage에 저장
+});
+
+// 시스템 테마 변경 감지 (사용자가 수동으로 테마를 설정하지 않았을 경우에만 반응하도록 개선 가능)
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    // 사용자가 명시적으로 테마를 선택하지 않았을 때만 시스템 변경에 따라 테마 자동 변경
+    if (!localStorage.getItem('theme')) {
+        applyTheme(e.matches ? 'dark' : 'light');
+    }
+});
+
+// 페이지 로드 시 초기 테마 설정
+document.addEventListener('DOMContentLoaded', loadInitialTheme);
+
+
+! function (a) {
     "use strict";
 
     function b() {
@@ -10,7 +81,7 @@
                 WebkitTransition: "webkitTransitionEnd"
             }
 
-        ;
+            ;
         for (a in c)
             if (void 0 !== b.style[a]) return c[a]
     }
@@ -50,7 +121,7 @@
         }
         _initToggleEvents() {
             var a = this;
-            this.toggle.addEventListener("click", function() {
+            this.toggle.addEventListener("click", function () {
                 "off" == a.menuPosition ? a._toggleMenuOn() : a._toggleMenuOff();
             });
         }
@@ -59,7 +130,7 @@
             this.body.classList.add("mm-menu-open"), this.dokuwiki__site.classList.add("mm-menu-open"), this.toggle.classList.add("active"), this.menu.classList.add("active");
             for (var b = 0; b < a.menuItems.length; b++) {
                 var c = a.menuItems[b];
-                ! function(a) {
+                ! function (a) {
                     a.classList.add("in-view");
                 }(c);
             }
@@ -70,7 +141,7 @@
             this.body.classList.remove("mm-menu-open"), this.dokuwiki__site.classList.remove("mm-menu-open"), this.toggle.classList.remove("active"), this.menu.classList.remove("active");
             for (var b = 0; b < a.menuItems.length; b++) {
                 var c = a.menuItems[b];
-                ! function(a) {
+                ! function (a) {
                     a.classList.remove("in-view");
                 }(c);
             }
@@ -107,7 +178,7 @@
         }
         _initMaskEvents() {
             var a = this;
-            this.mask.addEventListener("click", function(b) {
+            this.mask.addEventListener("click", function (b) {
                 b.preventDefault(), "on" == a.menuPosition ? a._toggleMenuOff() : !1;
             });
         }
@@ -115,7 +186,7 @@
     var f = b();
     a.Menu = e
 }
-(window);
+    (window);
 
 
 var menu = new Menu;
@@ -126,7 +197,7 @@ var menu = new Menu;
  * 
  */
 var prevScrollpos = window.pageYOffset;
-window.onscroll = function() {
+window.onscroll = function () {
     var currentScrollPos = window.pageYOffset;
     if ((prevScrollpos > currentScrollPos) || (window.pageYOffset <= 0)) {
         document.getElementById("dokuwiki__header").style.top = "0";
@@ -135,7 +206,7 @@ window.onscroll = function() {
     }
     prevScrollpos = currentScrollPos;
 }
-;
+    ;
 
 /**
  *  We handle several device classes based on browser width.
@@ -198,13 +269,13 @@ function tpl_dokuwiki_mobile() {
     }
 }
 
-jQuery(function() {
+jQuery(function () {
     var resizeTimer;
     dw_page.makeToggle('#dokuwiki__aside h3.toggle', '#dokuwiki__aside div.content');
 
     tpl_dokuwiki_mobile();
     jQuery(window).on('resize',
-        function() {
+        function () {
             if (resizeTimer) clearTimeout(resizeTimer);
             resizeTimer = setTimeout(tpl_dokuwiki_mobile, 200);
         }
@@ -213,7 +284,7 @@ jQuery(function() {
 
 
     // blur when clicked
-    jQuery('#dokuwiki__pagetools div.tools>ul>li>a').on('click', function() {
+    jQuery('#dokuwiki__pagetools div.tools>ul>li>a').on('click', function () {
         this.blur();
     });
 });

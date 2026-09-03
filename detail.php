@@ -38,7 +38,7 @@ if (!defined('DOKU_INC')) die();
                 <?php if($REV) echo p_locale_xhtml('showrev');?>
                 <h1><?php echo hsc(tpl_img_getTag('IPTC.Headline', $IMG))?></h1>
 
-                <?php tpl_img(900, 700); /* the image; parameters: maximum width, maximum height (and more) */ ?>
+                <?php tpl_img(); /* 900, 700 the image; parameters: maximum width, maximum height (and more) */ ?>
 
                 <div class="img_detail">
                     <h2><?php print nl2br(hsc(tpl_img_getTag('simple.title'))); ?></h2>

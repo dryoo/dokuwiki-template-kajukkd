@@ -7,8 +7,7 @@ Version: 0.1.0
 */
 
 .mm-menu-bg {
-    position: fixed;
-    background-color: __background__;
+    position: fixed; 
     bottom: 7px;
     left: 12px;
     width: 44px;
@@ -27,8 +26,8 @@ Version: 0.1.0
     height: 18px;
     /* background: -webkit-linear-gradient(90deg, rgba(33, 33, 33, 0), rgba(33, 33, 33, 0) 7px, #fff 7px, #fff 11px, rgba(33, 33, 33, 0) 11px, rgba(33, 33, 33, 0) 18px); */
     /* background: linear-gradient(0deg, rgba(33, 33, 33, 0), rgba(33, 33, 33, 0) 7px, #fff 7px, #fff 11px, rgba(33, 33, 33, 0) 11px, rgba(33, 33, 33, 0) 18px); */
-    background: -webkit-linear-gradient(90deg, rgba(33, 33, 33, 0), rgba(33, 33, 33, 0) 7px, __theme_color__ 7px, __theme_color__ 11px, rgba(33, 33, 33, 0) 11px, rgba(33, 33, 33, 0) 18px);
-    background: linear-gradient(0deg, rgba(33, 33, 33, 0), rgba(33, 33, 33, 0) 7px, __theme_color__ 7px, __theme_color__ 11px, rgba(33, 33, 33, 0) 11px, rgba(33, 33, 33, 0) 18px);
+    background: -webkit-linear-gradient(90deg, rgba(33, 33, 33, 0), rgba(33, 33, 33, 0) 7px, var(--primary-color) 7px, var(--primary-color) 11px, rgba(33, 33, 33, 0) 11px, rgba(33, 33, 33, 0) 18px);
+    background: linear-gradient(0deg, rgba(33, 33, 33, 0), rgba(33, 33, 33, 0) 7px, var(--primary-color) 7px, var(--primary-color) 11px, rgba(33, 33, 33, 0) 11px, rgba(33, 33, 33, 0) 18px);
     font-size: 0;
     text-indent: -9999px;
     border: none!important;
@@ -42,7 +41,7 @@ Version: 0.1.0
     left: 0;
     width: 100%;
     height: 4px;
-    background-color: __theme_color__;
+    background-color: var(--primary-color);
     content: ""
 }
 
@@ -92,7 +91,7 @@ Version: 0.1.0
     top: 0;
     left: 0;
     z-index: 10;
-    background-color: __background__;
+    background-color: var(--bg-color);
     width: 100%;
     height: 100%;
     overflow-y: auto;

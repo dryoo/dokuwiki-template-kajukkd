@@ -56,7 +56,7 @@ https://www.cssscript.com/hamburger-overlay-navigation-drawer/
 
 .mh-menu>div a {
     text-decoration: none;
-    color: #fafafa;
+    color: var(--primary-color);
     /* font-size: 1.5rem; */
     opacity: 0;
     transition: opacity 1s ease-in;

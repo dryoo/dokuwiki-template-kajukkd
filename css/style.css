@@ -4,47 +4,49 @@ html {
     box-sizing: border-box;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
-    background-color: __background__;
     background-attachment: fixed;
     background-position: center center;
 }
 
- 
 .test {
     border: 1px solid red;
+}
+
+#plugin__captcha_wrapper {
+    display: block !important;
 }
 
 textarea#wiki__text {
     font-family: "Source Code Pro", "Roboto Mono", "Noto Mono", Monospace, Monaco, "Lucida Console", "DejaVu Sans Mono", "Droid Sans Mono", Courier, Consolas, Fixed, Fixedsys;
 }
 
- ::-webkit-scrollbar {
+::-webkit-scrollbar {
     width: 0.75rem;
     height: 0.75rem;
 }
 
- ::-webkit-scrollbar-track {
-    background-color: __background__;
+::-webkit-scrollbar-track {
+    background-color: var(--bg-color);
 }
 
- ::-webkit-scrollbar-thumb {
-    background-color: __border__;
+::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
     border-radius: 0.75rem;
 }
 
- ::-webkit-scrollbar-thumb:hover {
-    background: __theme_color__;
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
 }
 
- ::-webkit-scrollbar-button:start:decrement,
- ::-webkit-scrollbar-button:end:increment {
+::-webkit-scrollbar-button:start:decrement,
+::-webkit-scrollbar-button:end:increment {
     width: 0;
     height: 0;
 }
 
 *,
- :after,
- :before {
+:after,
+:before {
     box-sizing: inherit;
 }
 
@@ -61,8 +63,19 @@ div.dokuwiki .level4 {
     margin-left: 2rem;
 }
 
+div.dokuwiki h5,
+div.dokuwiki .level5 {
+    margin-left: 3rem;
+}
+
+div.dokuwiki h6,
+div.dokuwiki .level6 {
+    margin-left: 4rem;
+}
+
+
 div.dokuwiki code {
-    color: __highlight__;
+    /* color: __highlight__; */
     background: transparent;
 }
 
@@ -70,20 +83,11 @@ div.dokuwiki div.tags {
     clear: none
 }
 
-.dokuwiki .search_hit {
-    color: #fff;
-    background-color: transparent;
-    border-bottom: 1px dashed yellow;
-}
 
 .text-center {
     text-align: center;
 }
 
-#dw__toc h3 {
-    margin: 0;
-    font-family: Arial, sans-serif;
-}
 
 #dokuwiki__header {
     justify-content: space-between;
@@ -93,7 +97,6 @@ div.dokuwiki div.tags {
     left: 0;
     right: 0;
     top: 0;
-    /* background-color: __background__; */
     transition: top 0.3s;
     /* Transition effect when sliding down (and up) */
     z-index: 9;
@@ -119,37 +122,56 @@ div.dokuwiki div.tags {
 }
 
 .dokuwiki a:hover {
-    background-color: __background_alt__;
+    background-color: var(--card-bg);
     border-radius: 0.5rem;
 }
 
-strong {
-    color: __text_neu__;
+
+.breadcrumbs bdi {
+    /* max-width: 20%; */
+    /* display: inline-flex; */
+    /* overflow: hidden; */
 }
-
-
-/*  이전 판  */
 
 .dokuwiki .sizechange {
     color: black;
 }
 
 #dw__toc {
+    margin-top: 0.5rem;
     border-radius: 0.5rem;
-    opacity: 0.7;
-    background-color: #111;
+    background-color: var(--header-bg);
+    border: 1px solid var(--border-color);
+    z-index: 1;
+    position: relative;
+}
+
+#dw__toc h3 {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: transparent;
+}
+
+#dw__toc h3:after {
+    display: none;
 }
 
 .dokuwiki button {
     border: none;
     border-radius: 0.25rem;
-    background-color: __background_alt__;
+    background-color: var(--card-bg);
     padding: 0.25rem 0.5rem;
 }
+
+.dokuwiki .secedit button {
+    border: 1px solid var(--border-color);
+}
+
 
 .editButtons button {
     background-color: #a52802;
     color: __text_neu__;
+    margin-right: 0.2rem;
 }
 
 .dokuwiki input:focus,
@@ -158,7 +180,7 @@ strong {
 .dokuwiki input:hover,
 .dokuwiki button:hover,
 .dokuwiki textarea:hover {
-    background-color: __background_neu__;
+    background-color: var(--card-bg);
 }
 
 .editButtons button:focus,
@@ -198,32 +220,39 @@ strong {
 
 .table {
     overflow-x: auto;
+    word-break: break-all;
 }
 
-.dokuwiki .section_highlight {
-    background-color: __background_alt__;
+
+
+.dokuwiki div.section_highlight {
+    background-color: var(--card-bg);
+    border-color: var(--card-bg);
     border-radius: 0.5rem;
-    border: none;
 }
 
 
-/* Plugins */
+
+/* Plugins  */
 
 .dokuwiki .wrap_alert {
-    background-color: #452929;
+    background-color: #45292950;
 }
 
 .dokuwiki .wrap_info {
-    background-color: #293a45;
+    background-color: #293a4550;
 }
 
 .dokuwiki .wrap_important {
-    background-color: #6e5435
+    background-color: #6e543550;
 }
 
 .dokuwiki .wrap_tip {
-    background-color: #353100;
-}
+    background-color: #35310050;
+} 
+.dokuwiki .plugin_wrap p {
+    margin-bottom: .5em;
+} 
 
 .dokuwiki .plugin_prosemirror_useWYSIWYG {
     /* right: 0px; */
@@ -232,10 +261,6 @@ strong {
     top: 6rem;
 }
 
-.dokuwiki .plugin_prosemirror_useWYSIWYG:hover,
-.dokuwiki .plugin_prosemirror_useWYSIWYG:focus {
-    /* background-color: gold; */
-}
 
 element.style {
     width: auto;
@@ -245,8 +270,8 @@ element.style {
 }
 
 .dokuwiki .ui-widget-content {
-    background-color: __background__;
-    color: __text__;
+    background-color: var(--bg-color);
+    color: var(--text-color);
 }
 
 
@@ -287,9 +312,6 @@ element.style {
 
 /* debug */
 
-#dokuwiki__header {
-    /* border: 1px red solid; */
-}
 
 #dokuwiki__header .headings img {
     height: 3rem;
@@ -298,13 +320,34 @@ element.style {
 
 /*모바일에서 너무 길게 나와서 100%로 수정함 */
 
+#config__manager fieldset,
 .dokuwiki fieldset,
 #subscribe__form,
 #subscribe__form fieldset {
     width: 100%;
     max-width: 100%;
+    background-color: var(--bg-color);
+    color: var(--text-color);
 }
 
+#config__manager tr .input,
+#config__manager tr input,
+#config__manager tr textarea,
+#config__manager tr select,
+#config__manager td.label span.outkey {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+
+}
+
+#config__manager tr.default .input,
+#config__manager tr.default input,
+#config__manager tr.default textarea,
+#config__manager tr.default select,
+#config__manager .selectiondefault {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
 
 /* 우측위  */
 
@@ -339,7 +382,7 @@ element.style {
 
 #dokuwiki__pagetools ul li.action a {
     float: right;
-    background-color: __background_alt__;
+    background-color: var(--card-bg);
     border-radius: 1rem;
     padding: 0.5rem 1rem;
     margin: 0.25rem;
@@ -407,7 +450,7 @@ element.style {
 #dokuwiki__sitetools {
     padding: 0.5rem 0;
     margin: 0;
-    background-color: __background_alt__;
+    background-color: var(--card-bg);
 }
 
 #dokuwiki__sitetools ul {
@@ -476,11 +519,11 @@ element.style {
 
 
 }
- 
+ */
+.dokuwiki .search_hit {
+    color: var(--text-color);
 }
-*/
 
-.tools .user a {}
 
 .tools .login a {
     color: __theme_color__;
@@ -499,10 +542,40 @@ element.style {
 .ui-widget input,
 .ui-widget.ui-widget-content,
 .ui-widget-content {
-    background-color: __background_alt__;
-    color: __text__;
+    background-color: var(--card-bg);
+    color: var(--text-color);
     border-color: rgba(100, 100, 100, 0.3);
 }
+
+#link__wiz_result {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+
+#link__wiz_result div.even {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+#link__wiz_result div.odd {
+    background-color: var(--bg-color);
+}
+
+#link__wiz_result span {
+    color: var(--text-color);
+
+}
+
+.ui-widget-header {
+    background: inherit;
+    border: none;
+    color: var(--text-color);
+}
+
+.ui-dialog .ui-dialog-titlebar {
+    padding: 0;
+}
+
 
 .ui-button {
     background: none;
@@ -531,7 +604,7 @@ element.style {
 }
 
 pre {
-    border-color: __theme_color__;
+    border-color: var(--primary-color);
 }
 
 #smartbtn a {
@@ -548,9 +621,214 @@ pre {
     background: none;
 }
 
-div.dokuwiki div#disqus__thread
-{ width:100%!important;}
-
-div.dokuwiki img.medialeft {
-	border-radius:0.25rem;
+div.dokuwiki div#disqus__thread {
+    width: 100% !important;
 }
+
+div.dokuwiki img.medialeft,
+div.dokuwiki img.mediacenter,
+div.dokuwiki img.mediaright {
+    border-radius: 0.25rem;
+}
+
+#mediamanager__page .panelHeader {
+    background-color: inherit;
+}
+
+
+
+
+/* ========================================================================== */
+
+
+/* 🎨 기본 (라이트 모드) 색상 변수 정의 */
+:root {
+    --bg-color: #ffffff;
+    /* 배경색 */
+    --text-color: #222222;
+    /* 기본 글자색 */
+    --primary-color: #007aff;
+    /* 주요 색상 (강조, 링크) */
+    --secondary-color: #555555;
+    /* 보조 글자색 */
+    --border-color: #dddddd;
+    /* 테두리색 */
+    --header-bg: #f8f8f8;
+    /* 헤더 배경색 */
+    --button-bg: #007aff;
+    /* 버튼 배경색 */
+    --button-text-color: #ffffff;
+    /* 버튼 글자색 */
+    --card-bg: #ffffff;
+    /* 카드 배경색 */
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    /* 그림자 색상 */
+    --icon-filter: invert(0%);
+    /* 아이콘 색상 필터 (라이트 모드 기본) */
+}
+
+/* 🌒 다크 모드 색상 변수 정의 (운영체제/브라우저 설정을 따름) */
+/* 사용자가 수동으로 라이트 테마를 선택하지 않은 경우에만 적용 */
+@media (prefers-color-scheme: dark) {
+    :root:not(.light-theme) {
+        --bg-color: #1c1c1e;
+        --text-color: #f2f2f7;
+        --primary-color: #0a84ff;
+        --secondary-color: #8e8e93;
+        --border-color: #3a3a3c;
+        --header-bg: #2c2c2e;
+        --button-bg: #0a84ff;
+        --button-text-color: #ffffff;
+        --card-bg: #2c2c2e;
+        --shadow-color: rgba(0, 0, 0, 0.3);
+        /* --icon-filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%); /* 아이콘 흰색으로 */
+    }
+}
+
+/* 💡 사용자가 명시적으로 라이트 테마를 선택한 경우 */
+body.light-theme {
+    --bg-color: #ffffff;
+    --text-color: #222222;
+    --primary-color: #007aff;
+    --secondary-color: #555555;
+    --border-color: #dddddd;
+    --header-bg: #f8f8f8;
+    --button-bg: #007aff;
+    --button-text-color: #ffffff;
+    --card-bg: #f3f3f3;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --icon-filter: invert(0%);
+}
+
+/* 🌙 사용자가 명시적으로 다크 테마를 선택한 경우 */
+body.dark-theme {
+    --bg-color: #1c1c1e;
+    --text-color: #f2f2f7;
+    --primary-color: #0a84ff;
+    --secondary-color: #8e8e93;
+    --border-color: #3a3a3c;
+    --header-bg: #2c2c2e;
+    --button-bg: #0a84ff;
+    --button-text-color: #ffffff;
+    --card-bg: #2c2c2e;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+
+    /* --icon-filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(100%) contrast(100%);*/
+}
+
+/* 기본 스타일 */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.theme-switcher {
+    display: flex;
+    align-items: center;
+}
+
+.theme-switcher .icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+    filter: var(--icon-filter);
+    /* 아이콘 색상 적용 */
+    transition: filter 0.3s ease;
+}
+
+#theme-toggle {
+    background-color: var(--button-bg);
+    border: none;
+    /* padding: 0.6rem 1rem; */
+    cursor: pointer;
+    border-radius: 20px;
+    /* 둥근 버튼 */
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+#theme-toggle:hover {
+    opacity: 0.85;
+}
+
+
+/*   p {
+            color: var(--text-color);
+            margin-bottom: 1rem;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        } */
+
+
+
+
+
+/* 로딩 시 깜빡임 방지 (선택 사항) */
+body.no-transition * {
+    transition: none !important;
+}
+
+/*  === */
+
+
+
+div.dokuwiki table.pagelist th,
+div.dokuwiki table.ul th,
+div.dokuwiki table.pagelist td,
+div.dokuwiki table.ul td {
+    color: var(--secondary-color);
+}
+
+#mediamanager__page .namespaces h2,
+.dokuwiki .tabs>ul li a,
+.dokuwiki ul.tabs li strong,
+.dokuwiki ul.tabs li a {
+    color: var(--text-color);
+    background-color: var(--bg-color);
+}
+
+
+/* ========================================================================== */
+
+.page h1,
+.page h2,
+.page h3 {
+    position: relative
+}
+
+.page h1:after,
+.page h2:after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary-color), rgba(25, 118, 210, 0));
+    border-radius: 3px;
+}
+
+.page h3:after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--secondary-color), rgba(25, 118, 210, 0));
+    border-radius: 3px;
+}
+
+
+/* ==============img fine tuning ============================ */
+.page img { border-radius: 0.125rem; text-decoration: none;}
+.page a:has(img):hover { background-color: transparent; }
+.page a:has(img) {border: none!important;}

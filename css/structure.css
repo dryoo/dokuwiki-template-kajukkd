@@ -12,7 +12,7 @@ body {
     margin: auto;
     max-width: __site_width__;
     padding: 0 1em;
-    background-color: __background__;
+    /* background-color: __background__; */
     opacity: 0.95;
 }
 

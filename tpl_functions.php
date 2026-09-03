@@ -59,18 +59,18 @@ function _tpl_logo($return = false)
 {
     global $INFO;
     global $conf;
-	global $ID;
+    global $ID;
 
     $logoSize = array();
     $logo = tpl_getMediaFile(array(':' . $INFO['namespace'] . ':logo.jpg', ':' . $INFO['namespace'] . ':logo.png',  ':logo.png', ':wiki:dokuwiki-128.png', ':wiki:logo.png', 'images/logo.png'), false, $logoSize);
     $out = '<div><img class="logo" src="' . $logo . '" alt="' . $conf['title'] . '" id="dokuwiki__top" accesskey="h" title="[H]" ></div>';
 
-	$_nstartpage = $INFO['namespace'] . ':' . $conf['start'];
-	if (page_exists($_nstartpage) && ($_nstartpage!=$ID)) {	
-		$out = tpl_link(wl($_nstartpage,'',true),  $out, '', 1);
-	} 		else {
-		$out = tpl_link(wl('','',true),  $out, '', 1);
-	}
+    $_nstartpage = $INFO['namespace'] . ':' . $conf['start'];
+    if (page_exists($_nstartpage) && ($_nstartpage != $ID)) {
+        $out = tpl_link(wl($_nstartpage, '', true),  $out, '', 1);
+    } else {
+        $out = tpl_link(wl('', '', true),  $out, '', 1);
+    }
     if ($return) return $out;
     echo $out;
     return true;
@@ -83,18 +83,27 @@ function _tpl_icon($return = false)
 {
     global $INFO;
     global $conf;
-	global $ID;
-	
+    global $ID;
+
     $logoSize = array();
-    $logo = tpl_getMediaFile(array(':' . $INFO['namespace'] . ':icon.png',':' . $INFO['namespace'] . ':logo.jpg', ':' . $INFO['namespace'] . ':logo.png',  ':logo.png', ':wiki:dokuwiki-128.png', ':wiki:logo.png', 'images/logo.png'), false, $logoSize);
+    $logo = tpl_getMediaFile(array(
+        ':' . $INFO['namespace'] . ':icon.png',
+        ':' . $INFO['namespace'] . ':logo.jpg',
+        ':' . $INFO['namespace'] . ':logo.png',
+        ':' . $INFO['namespace'] . ':logo.webp',
+        ':logo.png',
+        ':wiki:dokuwiki-128.png',
+        ':wiki:logo.png',
+        'images/logo.png'
+    ), false, $logoSize);
     $out = '<div><img class="logo" src="' . $logo . '" alt="' . $conf['title'] . '" id="dokuwiki__top" accesskey="h" title="[H]" ></div>';
-	// if namespace_start_page exist then go there or go to home
-	$_nstartpage = $INFO['namespace'] . ':' . $conf['start'];
-	if (page_exists($_nstartpage) && ($_nstartpage!=$ID)) {	
-		$out = tpl_link(wl($_nstartpage,'',true),  $out, '', 1);
-	} 		else {
-		$out = tpl_link(wl('','',true),  $out, '', 1);
-	}
+    // if namespace_start_page exist then go there or go to home
+    $_nstartpage = $INFO['namespace'] . ':' . $conf['start'];
+    if (page_exists($_nstartpage) && ($_nstartpage != $ID)) {
+        $out = tpl_link(wl($_nstartpage, '', true),  $out, '', 1);
+    } else {
+        $out = tpl_link(wl('', '', true),  $out, '', 1);
+    }
     if ($return) return $out;
     echo $out;
     return true;
@@ -110,9 +119,9 @@ function _tpl_background($return = false)
     $bg = ('background.jpg');
     $logoSize = array();
     $img = tpl_getMediaFile(array(
-        ':'.$INFO['namespace'] . ':' . $bg,  // Namespace
-		':'.$bg,                             // Main
-		'images/background.jpg'              // Plugin default
+        ':' . $INFO['namespace'] . ':' . $bg,  // Namespace
+        ':' . $bg,                             // Main
+        'images/background.jpg'              // Plugin default
     ), true);
     $out = $img;
     if ($return) return $out;

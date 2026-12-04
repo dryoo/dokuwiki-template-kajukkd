@@ -112,7 +112,7 @@ $showSidebar = page_findnearest($conf['sidebar']) && ($ACT == 'show');
     <?php tpl_includeFile('meta.html') ?>
 </head>
 
-<body>
+<body data-page-id="<?php echo hsc($INFO['id'] ?? ''); ?>">
     <?php /* the "dokuwiki__top" id is needed somewhere at the top, because that's where the "back to top" button/link links to */ ?>
     <?php /* tpl_classes() provides useful CSS classes; if you choose not to use it, the 'dokuwiki' class at least
              should always be in one of the surrounding elements (e.g. plugins and templates depend on it) */ ?>

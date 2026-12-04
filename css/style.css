@@ -215,7 +215,52 @@ div.dokuwiki div.tags {
 }
 
 #dw__editform {
-    display: inline-block;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#dw__editform .editBox,
+#dw__editform #wiki__editbar,
+#dw__editform .summary,
+#dw__editform .toolbar,
+#dw__editform #tool__bar {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#dw__editform textarea#wiki__text {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+#dw__editform #edit__summary {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#dw__editform .summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4em;
+}
+
+#dw__editform .summary label {
+    flex: none;
+}
+
+#dw__editform .summary input {
+    flex: 1 1 12em;
+    min-width: 0;
+}
+
+#dw__editform #tool__bar {
+    white-space: normal;
 }
 
 .table {

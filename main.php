@@ -59,6 +59,34 @@ $showSidebar = page_findnearest($conf['sidebar']) && ($ACT == 'show');
         })(document.documentElement)
     </script>
     <?php tpl_metaheaders() ?>
+    <?php
+    /* 사이트·페이지 공유 메타 (네이버/SNS) */
+    $__site = trim(strip_tags($conf['title']));
+    $__tag  = trim(strip_tags($conf['tagline']));
+    $__id   = isset($INFO['id']) ? (string) $INFO['id'] : '';
+    $__home = ($__id === '' || $__id === $conf['start']);
+    $__pt   = isset($INFO['title']) ? trim(strip_tags($INFO['title'])) : '';
+    if ($__pt === '') $__pt = trim(strip_tags((string) p_get_first_heading($ID)));
+    $__desc = trim((string) tpl_getConf('og_description'));
+    if ($__desc === '') $__desc = $__tag;
+    if (!$__home && isset($INFO['meta']['description']['abstract'])) {
+        $__a = trim($INFO['meta']['description']['abstract']);
+        if ($__a !== '') $__desc = $__a;
+    }
+    $__desc = trim(preg_replace('/\s+/u', ' ', strip_tags((string) $__desc)));
+    if (mb_strlen($__desc) > 110) $__desc = mb_substr($__desc, 0, 107) . '…';
+    $__ogtitle = $__home ? ($__site . ' — ' . $__tag) : ($__pt !== '' ? $__pt . ' · ' . $__site : $__site);
+    $__url = $__home ? DOKU_URL : wl($__id, '', true);
+    ?>
+    <meta name="description" content="<?php echo hsc($__desc) ?>" />
+    <meta property="og:type" content="<?php echo $__home ? 'website' : 'article' ?>" />
+    <meta property="og:site_name" content="<?php echo hsc($__site) ?>" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="<?php echo hsc($__ogtitle) ?>" />
+    <meta property="og:description" content="<?php echo hsc($__desc) ?>" />
+    <meta property="og:url" content="<?php echo hsc($__url) ?>" />
+    <meta name="twitter:title" content="<?php echo hsc($__ogtitle) ?>" />
+    <meta name="twitter:description" content="<?php echo hsc($__desc) ?>" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.7.0/build/styles/default.min.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wan2land/d2coding/d2coding-full.css" />
@@ -75,7 +103,6 @@ $showSidebar = page_findnearest($conf['sidebar']) && ($ACT == 'show');
     if (($ACT != "edit") && (!$noadsense)) :
         if (file_exists(DOKU_PLUGIN . 'googleads/code.php')) include_once(DOKU_PLUGIN . 'googleads/code.php');
         if (function_exists('gads_code')) gads_code();
-    // echo '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2592234474265189"      crossorigin="anonymous"></script>';
     endif;
     ?>
     <!-- <link rel="preload" as="font" crossorigin="crossorigin" type="font/woff2" href="myfont.woff2"> -->
@@ -99,7 +126,7 @@ $showSidebar = page_findnearest($conf['sidebar']) && ($ACT == 'show');
                 <!-- <div class="pa d"> -->
                 <?php tpl_includeFile('header.html') ?>
                 <div class="headings">
-                    <h1>
+                  
                         <?php // tpl_link(wl(), '<img src="' . _tpl_logo(). '" alt="' . $conf['title'] . '" />', 'id="dokuwiki__top" accesskey="h" title="[H]"')  
                         ?>
                         <?php _tpl_icon() ?>
@@ -161,6 +188,8 @@ $showSidebar = page_findnearest($conf['sidebar']) && ($ACT == 'show');
                             <!-- wikipage start -->
                             <?php tpl_content() /* the main content */ ?>
                             <!-- wikipage stop -->
+                            <?php echo _tpl_likes_bar($INFO['id']); ?>
+                            <?php echo _tpl_comments_block($INFO['id']); ?>
                             <div class="clearer"></div>
                         </div>
 
@@ -211,6 +240,35 @@ $showSidebar = page_findnearest($conf['sidebar']) && ($ACT == 'show');
                                     } else {
                                         _tpl_pagetools();
                                     } ?>
+                                    <li class="mm-random-head" aria-hidden="true">랜덤</li>
+                                    <li class="action">
+                                        <a href="<?php echo wl($INFO['id'], ['do' => 'nsrandompage']); ?>"
+                                           title="현재 네임스페이스에서 무작위 문서 열기">
+                                            <span>네임스페이스 랜덤</span>
+                                            <svg class="mm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                 aria-hidden="true">
+                                                <polyline points="16 3 21 3 21 8"/>
+                                                <line x1="4" y1="20" x2="21" y2="3"/>
+                                                <polyline points="21 16 21 21 16 21"/>
+                                                <line x1="15" y1="15" x2="21" y2="21"/>
+                                                <line x1="4" y1="4" x2="9" y2="9"/>
+                                            </svg>
+                                        </a>
+                                    </li>
+                                    <li class="action">
+                                        <a href="<?php echo wl($INFO['id'], ['do' => 'randompage']); ?>"
+                                           title="사이트 전체에서 무작위 문서 열기">
+                                            <span>사이트 전체 랜덤</span>
+                                            <svg class="mm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                                 aria-hidden="true">
+                                                <circle cx="12" cy="12" r="9"/>
+                                                <line x1="3" y1="12" x2="21" y2="12"/>
+                                                <path d="M12 3a15 15 0 0 1 4 9 15 15 0 0 1-4 9 15 15 0 0 1-4-9 15 15 0 0 1 4-9z"/>
+                                            </svg>
+                                        </a>
+                                    </li>
                                     <li class="action">
                                         <a id="theme-toggle" href="#" aria-label="테마 전환">
                                             <span id="theme-text">다크 모드로 보기</span>

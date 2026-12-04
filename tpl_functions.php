@@ -186,3 +186,44 @@ function  _tpl_smartbtn()
 
     return false;
 }
+
+/**
+ * likes 플러그인의 조회수·좋아요 바. 플러그인이 없으면 아무것도 출력하지 않는다.
+ */
+function _tpl_likes_bar($id)
+{
+    $helper = plugin_load('helper', 'likes');
+    return $helper ? $helper->bar((string) $id) : '';
+}
+
+/**
+ * openwikicomments 플러그인의 댓글 목록·입력 폼.
+ * 문서에 ~~COMMENTS~~ 매크로가 있으면 그쪽에서 렌더하므로 중복 출력하지 않는다.
+ */
+function _tpl_comments_block($id)
+{
+    global $ACT, $INPUT;
+
+    if ($ACT !== 'show' || $INPUT->str('do') !== '' || $id === '' || !page_exists($id)) {
+        return '';
+    }
+    if (auth_quickaclcheck($id) < AUTH_READ) {
+        return '';
+    }
+
+    $raw = @file_get_contents(wikiFN($id));
+    if (is_string($raw) && strpos($raw, '~~COMMENTS~~') !== false) {
+        return '';
+    }
+
+    $helper = plugin_load('helper', 'openwikicomments');
+    if (!$helper) {
+        return '';
+    }
+
+    try {
+        return $helper->render_block((string) $id);
+    } catch (Throwable $e) {
+        return '';
+    }
+}

@@ -25,6 +25,7 @@ function applyTheme(theme) {
 
 // 저장된 테마 또는 시스템 설정을 기반으로 초기 테마를 로드하는 함수
 function loadInitialTheme() {
+    if (!themeToggleButton || !themeIcon || !themeText) return;
     const savedTheme = localStorage.getItem('theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
@@ -41,7 +42,8 @@ function loadInitialTheme() {
     });
 }
 
-// 테마 토글 버튼 클릭 이벤트 리스너
+// 테마 토글 버튼 클릭 이벤트 리스너 (버튼이 없는 스킨 변형에서는 건너뜀)
+if (themeToggleButton && themeIcon && themeText) {
 themeToggleButton.addEventListener('click', (event) => {
     event.preventDefault();
 
@@ -56,9 +58,11 @@ themeToggleButton.addEventListener('click', (event) => {
     applyTheme(newTheme);
     localStorage.setItem('theme', newTheme); // 선택한 테마를 localStorage에 저장
 });
+}
 
 // 시스템 테마 변경 감지 (사용자가 수동으로 테마를 설정하지 않았을 경우에만 반응하도록 개선 가능)
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+    if (!themeToggleButton || !themeIcon || !themeText) return;
     // 사용자가 명시적으로 테마를 선택하지 않았을 때만 시스템 변경에 따라 테마 자동 변경
     if (!localStorage.getItem('theme')) {
         applyTheme(e.matches ? 'dark' : 'light');
@@ -189,7 +193,11 @@ document.addEventListener('DOMContentLoaded', loadInitialTheme);
     (window);
 
 
-var menu = new Menu;
+// 메뉴 초기화: #mm-menu 등이 없는 레이아웃에서도 나머지 스크립트가 죽지 않게 가드
+var mmMenuElement = document.getElementById('mm-menu');
+var mmToggleElement = document.getElementById('mm-menu-toggle');
+var mmSiteElement = document.getElementById('dokuwiki__site');
+var menu = (mmMenuElement && mmToggleElement && mmSiteElement) ? new Menu : null;
 
 /***
  * 
@@ -198,11 +206,13 @@ var menu = new Menu;
  */
 var prevScrollpos = window.pageYOffset;
 window.onscroll = function () {
+    var header = document.getElementById("dokuwiki__header");
+    if (!header) return;
     var currentScrollPos = window.pageYOffset;
     if ((prevScrollpos > currentScrollPos) || (window.pageYOffset <= 0)) {
-        document.getElementById("dokuwiki__header").style.top = "0";
+        header.style.top = "0";
     } else {
-        document.getElementById("dokuwiki__header").style.top = "-50px";
+        header.style.top = "-50px";
     }
     prevScrollpos = currentScrollPos;
 }

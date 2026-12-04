@@ -45,13 +45,30 @@ $showSidebar = page_findnearest($conf['sidebar']) && ($ACT == 'show');
 <head>
     <meta charset="UTF-8" />
     <title>
-        <?php echo (p_get_first_heading($ID)) ? p_get_first_heading($ID) : strrchr(':' . $INFO['id'], ":"); ?>
-        <?php if (strrchr(':' . $INFO['id'], ":") != ":" . $conf['start']) {
-            echo ' - ' . p_get_first_heading(':' . $INFO['namespace'] . ':' . $conf['start']) .
-                ' - ' . strip_tags($conf['title']);
+        <?php
+        /* 페이지 제목: 문서 제목 → 문서 ID/사이트 제목 순으로 폴백 (빈 제목·콜론 방지) */
+        $__ptitle = trim((string) p_get_first_heading($ID));
+        if ($__ptitle === '') {
+            $__ptitle = ($INFO['id'] === $conf['start'])
+                ? trim(strip_tags($conf['title']))
+                : ltrim((string) $INFO['id'], ':');
+        }
+        $__parts = [];
+        if ($INFO['id'] === $conf['start']) {
+            $__parts[] = trim(strip_tags($conf['tagline']));
         } else {
-            echo ' - ' . strip_tags($conf['tagline']);
-        } ?>
+            if ($INFO['namespace'] !== '') {
+                $__parts[] = trim((string) p_get_first_heading(':' . $INFO['namespace'] . ':' . $conf['start']));
+            }
+            $__parts[] = trim(strip_tags($conf['title']));
+        }
+        echo hsc($__ptitle);
+        $__prev = $__ptitle;
+        foreach ($__parts as $__part) {
+            if ($__part !== '' && $__part !== $__prev) echo ' - ' . hsc($__part);
+            $__prev = $__part;
+        }
+        ?>
     </title>
     <script>
         (function(H) {
